@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompraFácil Norte - Todo lo que buscas, más cerca de ti</title>
+  <style>
+    :root {
+      --navy: #001E4C;
+      --navy-dark: #001230;
+      --gold: #FFB800;
+      --gold-hover: #e6a600;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green: #16a34a;
+      --red: #dc2626;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 4px 12px rgba(0,30,76,0.2);
+    }
+    .header-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--gold); background: #fff; flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.15rem; font-weight: 800; line-height: 1.1; }
+    .brand-title span { color: var(--gold); }
+    .brand-sub { font-size: 0.72rem; color: #cbd5e1; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 14px; font-weight: 700;
+      cursor: pointer; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: var(--gold); color: var(--navy-dark); }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .client-preview-bar {
+      background: var(--gold); color: var(--navy-dark); text-align: center;
+      padding: 6px 12px; font-size: 0.82rem; font-weight: 800; display: none;
+      align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .timer-bar {
+      background: #0b2c66; color: #fff; text-align: center; padding: 8px 12px;
+      font-size: 0.88rem; font-weight: 600; border-bottom: 2px solid var(--gold);
+    }
+    .timer-bar .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem;
+      font-weight: 800; margin-right: 6px; text-transform: uppercase;
+    }
+    .badge-open { background: var(--green); color: #fff; }
+    .badge-closed { background: var(--red); color: #fff; }
+    .shared-banner {
+      background: #dcfce7; color: #166534; border-bottom: 1px solid #86efac;
+      text-align: center; padding: 8px 12px; font-size: 0.84rem; font-weight: 700;
+      display: none;
+    }
+    .container { max-width: 1180px; margin: 16px auto; padding: 0 14px; }
+    .hero {
+      background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 16px;
+      border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .hero h2 { color: var(--navy); font-size: 1.15rem; margin-bottom: 6px; }
+    .hero p { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+    .zones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .zone-pill {
+      background: #eef2ff; color: var(--navy); border: 1px solid #c7d2fe;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .shipping-progress {
+      background: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .progress-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; background: var(--gold); width: 0%; transition: width 0.3s, background 0.3s; }
+    .progress-fill.done { background: var(--green); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); display: flex; flex-direction: column;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .card img { width: 100%; height: 180px; object-fit: cover; background: #f1f5f9; }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-title { font-weight: 700; font-size: 0.95rem; color: var(--navy); }
+    .price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--navy-dark); }
+    .price-old { font-size: 0.8rem; color: var(--muted); text-decoration: line-through; }
+    .tag { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; display: inline-block; width: fit-content; }
+    .tag-gold { background: #fef3c7; color: #92400e; }
+    .tag-stock { background: #e0f2fe; color: #075985; }
+    .tag-out { background: #fee2e2; color: #991b1b; }
+    .card-footer { margin-top: auto; padding-top: 8px; }
+    .socials {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin: 24px 0 12px;
+    }
+    .socials a {
+      text-decoration: none; color: #fff; background: var(--navy); padding: 8px 14px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+    }
+    footer { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 12px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,18,48,0.65); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; width: 100%; max-width: 560px;
+      max-height: 92vh; overflow-y: auto; padding: 18px; position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .modal-lg { max-width: 820px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .modal-header h3 { color: var(--navy); font-size: 1.05rem; }
+    .close-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--muted); }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .tab-btn {
+      background: #f1f5f9; border: none; padding: 7px 12px; border-radius: 8px;
+      font-weight: 700; font-size: 0.8rem; cursor: pointer; color: var(--navy);
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; }
+    .yape-box {
+      background: #faf5ff; border: 2px dashed #7e22ce; border-radius: 12px;
+      padding: 12px; margin: 10px 0;
+    }
+    .yape-box h4 { color: #6b21a8; margin-bottom: 6px; }
+    .share-box {
+      background: #f0fdf4; border: 2px dashed #16a34a; border-radius: 12px;
+      padding: 12px; margin: 10px 0;
+    }
+    .share-box h4 { color: #166534; margin-bottom: 6px; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem;
+    }
+    .bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: var(--navy-dark); border-top: 2px solid var(--gold);
+      justify-content: space-around; padding: 8px 4px;
+    }
+    .bottom-nav button {
+      background: none; border: none; color: #fff; font-size: 0.72rem; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+    }
+    @media (max-width: 680px) {
+      .bottom-nav { display: flex; }
+      .row-2 { grid-template-columns: 1fr; }
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    th { background: #f1f5f9; color: var(--navy); }
+    .notice { background: #fef9c3; border: 1px solid #fde047; color: #854d0e; padding: 8px 10px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 10px; }
+    .toast {
+      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
+      background: var(--navy-dark); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; z-index: 200; display: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25); border: 1px solid var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="client-preview-bar" id="client-preview-bar">
+    👁️ Estás viendo la tienda en Modo Cliente (Panel Admin oculto).
+    <button class="btn btn-navy btn-sm" onclick="exitClientPreview()">Volver al Admin</button>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img id="brand-logo" src="./logo.png" alt="CompraFácil Norte" onerror="this.style.display='none'; document.getElementById('logo-svg').style.display='block';" />
+        <svg id="logo-svg" style="display:none; width:48px; height:48px; border-radius:50%; border:2px solid #FFB800; background:#001E4C; flex-shrink:0;" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="48" fill="#001E4C"/>
+          <text x="50" y="47" text-anchor="middle" fill="#FFB800" font-size="18" font-weight="900">CFN</text>
+          <text x="50" y="66" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">NORTE</text>
+        </svg>
+        <div>
+          <div class="brand-title">CompraFácil <span>Norte</span></div>
+          <div class="brand-sub">Todo lo que buscas, más cerca de ti</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-green btn-sm" id="share-btn-header" onclick="openShareModal()">📤 Compartir Ofertas</button>
+        <button class="btn btn-outline btn-sm" onclick="openModal('groups-modal')">💬 Grupos</button>
+        <button class="btn btn-gold btn-sm" id="auth-btn" onclick="openModal('auth-modal')">👤 Iniciar / Mayorista</button>
+        <button class="btn btn-outline btn-sm" onclick="openModal('cart-modal')">🛒 Carrito (<span id="cart-count">0</span>)</button>
+        <button class="btn btn-outline btn-sm" id="admin-btn-header" onclick="openAdmin()">⚙️ Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shared-banner" id="shared-banner">
+    ✨ Estás viendo las <strong>ofertas actualizadas del día</strong> compartidas por CompraFácil Norte.
+  </div>
+
+  <div class="timer-bar" id="timer-bar">
+    <span class="badge badge-open" id="status-badge">ABIERTA</span>
+    <span id="timer-text">Cargando horario de venta diaria...</span>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <h2>🔥 Ofertas del Día — Compra Segura y Entrega a tu Punto</h2>
+      <p>Publicamos desde las <strong>9:00 AM</strong> hasta la <strong>1:00 PM</strong> (horario regular). Si eres <strong>Cliente Mayorista</strong>, el mínimo es <strong>3 unidades por cada código/producto</strong>.</p>
+      <div class="zones">
+        <span class="zone-pill">📍 Túcume</span>
+        <span class="zone-pill">📍 Móchumi</span>
+        <span class="zone-pill">📍 Íllimo</span>
+        <span class="zone-pill">📍 Pacora</span>
+        <span class="zone-pill">📍 Jayanca</span>
+        <span class="zone-pill">📍 Motupe</span>
+        <span class="zone-pill">📍 Olmos</span>
+      </div>
+    </section>
+
+    <div class="shipping-progress">
+      <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700;">
+        <span id="ship-label">Envío gratis desde S/ 30.00</span>
+        <span id="ship-status">S/ 0.00</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="ship-fill"></div></div>
+    </div>
+
+    <div class="grid" id="catalog-grid"></div>
+
+    <div class="socials" id="social-links"></div>
+    <footer>
+      CompraFácil Norte · Túcume, Móchumi, Íllimo, Pacora, Jayanca, Motupe y Olmos · Todos los precios en Soles (S/).
+    </footer>
+  </div>
+
+  <div class="bottom-nav">
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<span>Catálogo</span></button>
+    <button onclick="openModal('groups-modal')">💬<span>Grupos</span></button>
+    <button onclick="openModal('auth-modal')">⭐<span>Mayorista</span></button>
+    <button onclick="openModal('cart-modal')">🛒<span>Carrito (<span id="cart-count-m">0</span>)</span></button>
+  </div>
+
+  <!-- MODAL: COMPARTIR OFERTAS DEL DIA CON ENLACE DINAMICO -->
+  <div class="modal-backdrop" id="share-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📤 Compartir Enlace con las Ofertas del Día</h3>
+        <button class="close-btn" onclick="closeModal('share-modal')">×</button>
+      </div>
+      <div class="share-box">
+        <h4>🔗 Enlace automático actualizado</h4>
+        <p style="font-size:0.83rem; color:#166534; margin-bottom:8px;">
+          Cada vez que agregas, editas o eliminas un producto, precio u horario, este enlace se <strong>actualiza automáticamente</strong> con tus ofertas de hoy.
+        </p>
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:700; color:#166534; margin-bottom:10px; cursor:pointer;">
+          <input type="checkbox" id="share-client-only" checked onchange="refreshShareOutputs()" />
+          Enlace de solo cliente (ocultar Panel Admin)
+        </label>
+        <div class="field">
+          <label>Enlace listo para compartir</label>
+          <textarea id="share-url-output" rows="3" readonly style="font-size:0.78rem; background:#fff; word-break:break-all;"></textarea>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn btn-navy btn-sm" onclick="copyShareLink()">📋 Copiar Enlace</button>
+          <button class="btn btn-green btn-sm" onclick="shareToWhatsApp()">💬 Enviar por WhatsApp</button>
+        </div>
+        <div class="field">
+          <label>Vista previa del mensaje para WhatsApp</label>
+          <textarea id="share-msg-preview" rows="6" style="font-size:0.8rem; background:#fff;"></textarea>
+        </div>
+        <button class="btn btn-gold" style="width:100%; justify-content:center;" onclick="copyShareMessage()">📋 Copiar Mensaje Completo + Enlace</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOGIN / REGISTRO / MAYORISTA -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>👤 Cuenta / Acceso Mayorista</h3>
+        <button class="close-btn" onclick="closeModal('auth-modal')">×</button>
+      </div>
+      <div id="active-user-box" style="display:none;" class="notice"></div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchAuthTab('login', this)">Ingresar</button>
+        <button class="tab-btn" onclick="switchAuthTab('register', this)">Registrarme</button>
+      </div>
+      <div id="auth-login">
+        <div class="field">
+          <label>WhatsApp o Código Mayorista (Demo: MAYOR2026)</label>
+          <input id="login-key" placeholder="Ej. 987654321 o MAYOR2026" />
+        </div>
+        <button class="btn btn-navy" style="width:100%; justify-content:center;" onclick="loginUser()">Ingresar</button>
+      </div>
+      <div id="auth-register" style="display:none;">
+        <div class="field"><label>Nombre Completo</label><input id="reg-name" placeholder="Tu nombre y apellido" /></div>
+        <div class="field"><label>Número de WhatsApp</label><input id="reg-phone" placeholder="9XXXXXXXX" /></div>
+        <div class="field">
+          <label>Tipo de Cliente</label>
+          <select id="reg-type">
+            <option value="final">Cliente Final (Envío gratis desde S/ 30)</option>
+            <option value="mayorista">Cliente Mayorista (Mín. 3 und. por código)</option>
+          </select>
+        </div>
+        <div class="notice">Nota: Los clientes <strong>Mayoristas</strong> acceden a precios exclusivos y deben pedir mínimo <strong>3 unidades por cada código/producto</strong>.</div>
+        <button class="btn btn-gold" style="width:100%; justify-content:center;" onclick="registerUser()">Crear Cuenta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GRUPOS WHATSAPP -->
+  <div class="modal-backdrop" id="groups-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>💬 Grupos de WhatsApp</h3>
+        <button class="close-btn" onclick="closeModal('groups-modal')">×</button>
+      </div>
+      <div id="groups-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CARRITO + CHECKOUT + YAPE -->
+  <div class="modal-backdrop" id="cart-modal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>🛒 Tu Pedido y Confirmación</h3>
+        <button class="close-btn" onclick="closeModal('cart-modal')">×</button>
+      </div>
+      <div id="wholesale-warning" class="notice" style="display:none;"></div>
+      <div id="cart-items"></div>
+      <div style="display:flex; gap:8px; margin:10px 0;">
+        <input id="coupon-input" placeholder="Cupón de descuento (Ej: NORTE10)" style="flex:1; padding:8px; border:1px solid #cbd5e1; border-radius:8px;" />
+        <button class="btn btn-navy btn-sm" onclick="applyCoupon()">Aplicar</button>
+      </div>
+      <div id="cart-summary" style="font-size:0.9rem; margin-bottom:12px; line-height:1.6;"></div>
+
+      <div id="checkout-form" style="border-top:1px solid var(--border); padding-top:12px;">
+        <div class="row-2">
+          <div class="field"><label>Nombre del Cliente *</label><input id="chk-name" /></div>
+          <div class="field"><label>WhatsApp *</label><input id="chk-phone" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Zona de Entrega (Norte) *</label>
+            <select id="chk-zone">
+              <option value="">Selecciona tu distrito...</option>
+              <option>Túcume</option><option>Móchumi</option><option>Íllimo</option>
+              <option>Pacora</option><option>Jayanca</option><option>Motupe</option><option>Olmos</option>
+            </select>
+          </div>
+          <div class="field"><label>Referencia / Dirección</label><input id="chk-address" placeholder="Ej. Plaza de armas / frente al..." /></div>
+        </div>
+        <div class="field">
+          <label>Método de Pago</label>
+          <select id="chk-pay" onchange="toggleYape()">
+            <option value="Yape">Yape (Confirmar pago aquí)</option>
+            <option value="Plin">Plin</option>
+            <option value="Efectivo">Efectivo contra entrega</option>
+          </select>
+        </div>
+
+        <div class="yape-box" id="yape-box">
+          <h4>💜 Zona de Confirmación de Yape</h4>
+          <p style="font-size:0.84rem; margin-bottom:6px;">
+            Yapea al número: <strong id="cfg-yape-num-show">987654321</strong>
+            <button type="button" class="btn btn-sm btn-navy" onclick="copyYape()">Copiar</button>
+          </p>
+          <div class="row-2">
+            <div class="field"><label>Titular que yapeó</label><input id="yape-sender" /></div>
+            <div class="field"><label>N° de Operación Yape</label><input id="yape-op" /></div>
+          </div>
+          <div class="field"><label>Captura del comprobante (opcional)</label><input type="file" id="yape-file" accept="image/*" /></div>
+        </div>
+
+        <button class="btn btn-green" style="width:100%; justify-content:center; padding:12px;" onclick="submitOrder()">✅ Confirmar Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PANEL ADMIN -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>⚙️ Panel Admin — CompraFácil Norte</h3>
+        <button class="close-btn" onclick="closeModal('admin-modal')">×</button>
+      </div>
+      <div class="share-box" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <div>
+          <strong>🔗 Enlace de ofertas y vista cliente</strong><br>
+          <small style="color:#166534;">¿Terminaste de editar? Revisa cómo lo verá el cliente o comparte el enlace.</small>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-gold btn-sm" onclick="enterClientPreview()">👁️ Ver solo cliente</button>
+          <button class="btn btn-green btn-sm" onclick="openShareModal()">📤 Compartir Enlace</button>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showAdminTab('prod', this)">Productos</button>
+        <button class="tab-btn" onclick="showAdminTab('orders', this)">Pedidos / Yape</button>
+        <button class="tab-btn" onclick="showAdminTab('clients', this)">Clientes e Historial</button>
+        <button class="tab-btn" onclick="showAdminTab('cfg', this)">Configuración / Horario</button>
+      </div>
+      <div id="admin-prod">
+        <div class="row-2">
+          <div class="field"><label>Código</label><input id="p-code" placeholder="CF-005" /></div>
+          <div class="field"><label>Nombre</label><input id="p-name" placeholder="Audífonos Bluetooth" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Precio Final (S/)</label><input type="number" step="0.1" id="p-price" /></div>
+          <div class="field"><label>Precio Mayorista (S/)</label><input type="number" step="0.1" id="p-wprice" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Stock</label><input type="number" id="p-stock" value="10" /></div>
+          <div class="field"><label>URL Imagen (opcional)</label><input id="p-img" placeholder="https://..." /></div>
+        </div>
+        <button class="btn btn-gold" onclick="addProduct()">+ Publicar Producto</button>
+        <div class="table-wrap" style="margin-top:12px;" id="admin-prod-list"></div>
+      </div>
+      <div id="admin-orders" style="display:none;"><div class="table-wrap" id="admin-orders-list"></div></div>
+      <div id="admin-clients" style="display:none;">
+        <div class="row-2">
+          <div class="field"><label>Nombre Cliente</label><input id="cl-name" /></div>
+          <div class="field"><label>WhatsApp</label><input id="cl-phone" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Tipo</label><select id="cl-type"><option value="mayorista">Mayorista</option><option value="final">Final</option></select></div>
+          <div class="field"><label>Código Acceso (opc.)</label><input id="cl-code" placeholder="MAYOR2026" /></div>
+        </div>
+        <button class="btn btn-gold" onclick="adminAddClient()">+ Registrar Cliente</button>
+        <div class="table-wrap" style="margin-top:12px;" id="admin-clients-list"></div>
+      </div>
+      <div id="admin-cfg" style="display:none;">
+        <div class="row-2">
+          <div class="field"><label>Hora apertura (HH:MM)</label><input type="time" id="cfg-open" /></div>
+          <div class="field"><label>Hora cierre (HH:MM)</label><input type="time" id="cfg-close" /></div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn btn-navy btn-sm" onclick="extendClose(30)">+30 min cierre</button>
+          <button class="btn btn-navy btn-sm" onclick="extendClose(60)">+1 h cierre</button>
+          <button class="btn btn-green btn-sm" onclick="setMode('open')">Forzar Abierta</button>
+          <button class="btn btn-red btn-sm" onclick="setMode('closed')">Forzar Cerrada</button>
+          <button class="btn btn-gold btn-sm" onclick="setMode('auto')">Automático</button>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>WhatsApp Tienda (51...)</label><input id="cfg-wa" /></div>
+          <div class="field"><label>Número Yape</label><input id="cfg-yape" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Envío gratis Final (S/)</label><input type="number" id="cfg-free-final" /></div>
+          <div class="field"><label>Envío gratis Mayorista (S/)</label><input type="number" id="cfg-free-may" /></div>
+        </div>
+        <div class="field"><label>Ruta/URL Logo (default: ./logo.png)</label><input id="cfg-logo" /></div>
+        <button class="btn btn-green" onclick="saveConfig()">Guardar Configuración</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: COMPROBANTE A5 -->
+  <div class="modal-backdrop" id="a5-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🧾 Comprobante A5</h3>
+        <button class="close-btn" onclick="closeModal('a5-modal')">×</button>
+      </div>
+      <div id="a5-content"></div>
+      <button class="btn btn-navy" style="margin-top:12px; width:100%;" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORE_KEY = 'cfn_data_v2';
+    const urlParams = new URLSearchParams(window.location.search);
+    const isClientOnlyUrl = urlParams.get('vista') === 'cliente';
+
+    const defaultData = {
+      config: {
+        openTime: '09:00', closeTime: '13:00', mode: 'auto',
+        wa: '51987654321', yape: '987654321',
+        freeFinal: 30, freeMay: 150, baseShip: 5,
+        logo: './logo.png',
+        socials: {
+          TikTok: 'https://www.tiktok.com/',
+          Facebook: 'https://www.facebook.com/',
+          Instagram: 'https://www.instagram.com/',
+          YouTube: 'https://www.youtube.com/'
+        }
+      },
+      products: [
+        { id: 1, code: 'CF-001', name: 'Tomatodo Térmico 1L', price: 25, wprice: 18, stock: 20, img: '' },
+        { id: 2, code: 'CF-002', name: 'Audífonos Inalámbricos Pro', price: 39, wprice: 28, stock: 15, img: '' },
+        { id: 3, code: 'CF-003', name: 'Lámpara LED Recargable', price: 22, wprice: 15, stock: 18, img: '' }
+      ],
+      clients: [
+        { name: 'Cliente Demo Mayorista', phone: '900000000', type: 'mayorista', code: 'MAYOR2026' }
+      ],
+      groups: [
+        { name: 'Ofertas Diarias CompraFácil Norte', desc: 'Lanzamientos 9:00 AM', link: 'https://chat.whatsapp.com/' }
+      ],
+      coupons: [{ code: 'NORTE10', pct: 10 }],
+      orders: []
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || defaultData;
+    let cart = [];
+    let currentUser = null;
+    let activeCoupon = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    function applyClientOnlyMode() {
+      if (isClientOnlyUrl) {
+        document.getElementById('admin-btn-header').style.display = 'none';
+        document.getElementById('share-btn-header').style.display = 'none';
+      }
+    }
+
+    function enterClientPreview() {
+      closeModal('admin-modal');
+      document.getElementById('admin-btn-header').style.display = 'none';
+      document.getElementById('share-btn-header').style.display = 'none';
+      document.getElementById('client-preview-bar').style.display = 'flex';
+    }
+
+    function exitClientPreview() {
+      document.getElementById('admin-btn-header').style.display = 'inline-flex';
+      document.getElementById('share-btn-header').style.display = 'inline-flex';
+      document.getElementById('client-preview-bar').style.display = 'none';
+    }
+
+    function encodeOfferPayload() {
+      const payload = {
+        c: {
+          o: state.config.openTime,
+          cl: state.config.closeTime,
+          m: state.config.mode,
+          w: state.config.wa,
+          y: state.config.yape,
+          ff: state.config.freeFinal,
+          fm: state.config.freeMay
+        },
+        p: state.products.map(p => [p.id, p.code, p.name, p.price, p.wprice, p.stock, p.img || ''])
+      };
+      const jsonStr = JSON.stringify(payload);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeOfferPayload(b64) {
+      const norm = b64.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = norm.length % 4 ? norm + '='.repeat(4 - (norm.length % 4)) : norm;
+      const bin = atob(pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const jsonStr = new TextDecoder().decode(bytes);
+      return JSON.parse(jsonStr);
+    }
+
+    function loadOffersFromUrl() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#ofertas=')) return;
+      try {
+        const data = decodeOfferPayload(hash.slice('#ofertas='.length));
+        if (data && Array.isArray(data.p)) {
+          state.products = data.p.map(arr => ({
+            id: arr[0], code: arr[1], name: arr[2],
+            price: Number(arr[3]), wprice: Number(arr[4]),
+            stock: Number(arr[5]), img: arr[6] || ''
+          }));
+        }
+        if (data && data.c) {
+          state.config.openTime = data.c.o || state.config.openTime;
+          state.config.closeTime = data.c.cl || state.config.closeTime;
+          state.config.mode = data.c.m || state.config.mode;
+          state.config.wa = data.c.w || state.config.wa;
+          state.config.yape = data.c.y || state.config.yape;
+          state.config.freeFinal = Number(data.c.ff) || state.config.freeFinal;
+          state.config.freeMay = Number(data.c.fm) || state.config.freeMay;
+        }
+        save(true);
+        document.getElementById('shared-banner').style.display = 'block';
+        showToast('✅ Ofertas del día cargadas desde el enlace');
+      } catch (e) {
+        console.warn('No se pudieron leer las ofertas del enlace', e);
+      }
+    }
+
+    function generateShareUrl() {
+      const base = window.location.href.split('#')[0].split('?')[0];
+      const clientOnly = document.getElementById('share-client-only').checked;
+      const query = clientOnly ? '?vista=cliente' : '';
+      return `${base}${query}#ofertas=${encodeOfferPayload()}`;
+    }
+
+    function refreshShareOutputs() {
+      const url = generateShareUrl();
+      document.getElementById('share-url-output').value = url;
+      const lines = state.products.slice(0, 6).map(p => `• ${p.name}: S/ ${Number(p.price).toFixed(2)}`).join('
+');
+      const more = state.products.length > 6 ? `
+...y ${state.products.length - 6} ofertas más.` : '';
+      const msg = `🔥 *OFERTAS DEL DÍA — CompraFácil Norte*
+⏰ Horario: ${state.config.openTime} a ${state.config.closeTime} hrs
+🚚 Envío gratis desde S/ ${state.config.freeFinal}
+📍 Túcume, Móchumi, Íllimo, Pacora, Jayanca, Motupe y Olmos
+
+${lines}${more}
+
+👇 Mira el catálogo y haz tu pedido aquí:
+${url}`;
+      document.getElementById('share-msg-preview').value = msg;
+    }
+
+    function openShareModal() {
+      refreshShareOutputs();
+      openModal('share-modal');
+    }
+
+    function copyShareLink() {
+      navigator.clipboard?.writeText(document.getElementById('share-url-output').value);
+      showToast('📋 Enlace actualizado copiado');
+    }
+
+    function copyShareMessage() {
+      navigator.clipboard?.writeText(document.getElementById('share-msg-preview').value);
+      showToast('📋 Mensaje completo copiado');
+    }
+
+    function shareToWhatsApp() {
+      const msg = document.getElementById('share-msg-preview').value;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function save(skipBanner) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      if (!skipBanner && document.getElementById('share-modal').classList.contains('show')) {
+        refreshShareOutputs();
+      }
+    }
+
+    function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function openModal(id) { document.getElementById(id).classList.add('show'); if (id === 'cart-modal') renderCart(); if (id === 'groups-modal') renderGroups(); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    function isStoreOpen() {
+      if (state.config.mode === 'open') return true;
+      if (state.config.mode === 'closed') return false;
+      const now = new Date();
+      const cur = now.getHours() * 60 + now.getMinutes();
+      const [oh, om] = state.config.openTime.split(':').map(Number);
+      const [ch, cm] = state.config.closeTime.split(':').map(Number);
+      return cur >= (oh * 60 + om) && cur < (ch * 60 + cm);
+    }
+
+    function updateTimer() {
+      const open = isStoreOpen();
+      const badge = document.getElementById('status-badge');
+      const txt = document.getElementById('timer-text');
+      badge.className = 'badge ' + (open ? 'badge-open' : 'badge-closed');
+      badge.textContent = open ? 'VENTA ABIERTA' : 'VENTA CERRADA';
+      txt.textContent = `Horario: ${state.config.openTime} a ${state.config.closeTime} hrs`;
+    }
+
+    function renderCatalog() {
+      const isMay = currentUser && currentUser.type === 'mayorista';
+      const grid = document.getElementById('catalog-grid');
+      grid.innerHTML = state.products.map(p => {
+        const displayPrice = isMay ? p.wprice : p.price;
+        const out = p.stock <= 0;
+        const imgTag = p.img ? `<img src="${escapeHtml(p.img)}" onerror="this.style.display='none'">` : `<div style="height:140px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;color:#475569;font-weight:700;">${escapeHtml(p.code)}</div>`;
+        return `
+          <div class="card">
+            ${imgTag}
+            <div class="card-body">
+              <div class="tag ${out ? 'tag-out' : 'tag-stock'}">${out ? 'Agotado' : 'Stock: ' + p.stock}</div>
+              <div class="card-title">${escapeHtml(p.name)}</div>
+              <div class="price-row">
+                <span class="price">S/ ${Number(displayPrice).toFixed(2)}</span>
+                ${isMay ? `<span class="price-old">S/ ${Number(p.price).toFixed(2)}</span><span class="tag tag-gold">Mayorista (mín. 3)</span>` : `<span class="tag tag-gold">May: S/ ${Number(p.wprice).toFixed(2)}</span>`}
+              </div>
+              <div class="card-footer">
+                <button class="btn ${out ? 'btn-outline' : 'btn-navy'}" style="width:100%;justify-content:center;${out?'color:#94a3b8;background:#e2e8f0;':''}" ${out ? 'disabled' : ''} onclick="addToCart(${p.id})">
+                  ${out ? 'Sin stock' : (isMay ? '+ Agregar (mín. 3)' : '+ Agregar al carrito')}
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('social-links').innerHTML = Object.entries(state.config.socials)
+        .map(([k, v]) => `<a href="${escapeHtml(v)}" target="_blank">${k}</a>`).join('');
+      if (state.config.logo) {
+        const logo = document.getElementById('brand-logo');
+        logo.src = state.config.logo;
+        logo.style.display = 'block';
+        document.getElementById('logo-svg').style.display = 'none';
+      }
+      updateShippingBar();
+    }
+
+    function addToCart(pid) {
+      if (!isStoreOpen()) { alert('La tienda está cerrada en este momento.'); return; }
+      const p = state.products.find(x => x.id === pid);
+      if (!p || p.stock <= 0) return;
+      const isMay = currentUser && currentUser.type === 'mayorista';
+      const existing = cart.find(c => c.id === pid);
+      const step = isMay && !existing ? 3 : 1;
+      if (existing) {
+        if (existing.qty + step <= p.stock) existing.qty += step;
+      } else {
+        cart.push({ id: pid, qty: Math.min(step, p.stock) });
+      }
+      updateCounts();
+      updateShippingBar();
+    }
+
+    function changeQty(pid, delta) {
+      const item = cart.find(c => c.id === pid);
+      const p = state.products.find(x => x.id === pid);
+      if (!item || !p) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== pid);
+      if (item.qty > p.stock) item.qty = p.stock;
+      renderCart();
+      updateCounts();
+      updateShippingBar();
+    }
+
+    function updateCounts() {
+      const total = cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById('cart-count').textContent = total;
+      document.getElementById('cart-count-m').textContent = total;
+    }
+
+    function calcTotals() {
+      const isMay = currentUser && currentUser.type === 'mayorista';
+      let subtotal = 0;
+      cart.forEach(c => {
+        const p = state.products.find(x => x.id === c.id);
+        if (!p) return;
+        const unit = (isMay || c.qty >= 6) ? p.wprice : p.price;
+        subtotal += unit * c.qty;
+      });
+      const disc = activeCoupon ? subtotal * (activeCoupon.pct / 100) : 0;
+      const after = Math.max(0, subtotal - disc);
+      const freeMeta = isMay ? Number(state.config.freeMay) : Number(state.config.freeFinal);
+      const ship = after >= freeMeta || after === 0 ? 0 : Number(state.config.baseShip);
+      return { subtotal, disc, ship, total: after + ship, freeMeta, isMay };
+    }
+
+    function updateShippingBar() {
+      const t = calcTotals();
+      const pct = Math.min(100, (t.subtotal / t.freeMeta) * 100);
+      const fill = document.getElementById('ship-fill');
+      fill.style.width = pct + '%';
+      fill.classList.toggle('done', t.subtotal >= t.freeMeta && t.subtotal > 0);
+      document.getElementById('ship-label').textContent = t.subtotal >= t.freeMeta && t.subtotal > 0
+        ? '🎉 ¡Tienes ENVÍO GRATIS!'
+        : `Faltan S/ ${(Math.max(0, t.freeMeta - t.subtotal)).toFixed(2)} para envío gratis (${t.isMay ? 'Mayorista' : 'Final'})`;
+      document.getElementById('ship-status').textContent = `S/ ${t.subtotal.toFixed(2)} / S/ ${t.freeMeta.toFixed(2)}`;
+    }
+
+    function renderCart() {
+      const wrap = document.getElementById('cart-items');
+      const warn = document.getElementById('wholesale-warning');
+      const isMay = currentUser && currentUser.type === 'mayorista';
+      let missingMin = false;
+
+      if (!cart.length) {
+        wrap.innerHTML = '<p style="color:#64748b;font-size:0.9rem;">Tu carrito está vacío.</p>';
+      } else {
+        wrap.innerHTML = cart.map(c => {
+          const p = state.products.find(x => x.id === c.id);
+          if (!p) return '';
+          if (isMay && c.qty < 3) missingMin = true;
+          const unit = (isMay || c.qty >= 6) ? p.wprice : p.price;
+          return `<div class="cart-item">
+            <div><strong>${escapeHtml(p.name)}</strong><br><small>S/ ${unit.toFixed(2)} c/u ${isMay && c.qty < 3 ? '<span style="color:#dc2626">(mín. 3 und.)</span>' : ''}</small></div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button class="btn btn-sm btn-outline" style="color:#001E4C;border-color:#cbd5e1;" onclick="changeQty(${p.id},-1)">-</button>
+              <strong>${c.qty}</strong>
+              <button class="btn btn-sm btn-outline" style="color:#001E4C;border-color:#cbd5e1;" onclick="changeQty(${p.id},1)">+</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+      warn.style.display = missingMin ? 'block' : 'none';
+      warn.textContent = '⚠️ Como Cliente Mayorista debes llevar mínimo 3 unidades por cada código/producto.';
+
+      const t = calcTotals();
+      document.getElementById('cart-summary').innerHTML = `
+        Subtotal: <strong>S/ ${t.subtotal.toFixed(2)}</strong><br>
+        Descuento: <strong>- S/ ${t.disc.toFixed(2)}</strong><br>
+        Envío: <strong>${t.ship === 0 ? 'GRATIS' : 'S/ ' + t.ship.toFixed(2)}</strong><br>
+        Total a pagar: <strong style="font-size:1.1rem;color:var(--navy);">S/ ${t.total.toFixed(2)}</strong>`;
+      document.getElementById('cfg-yape-num-show').textContent = state.config.yape;
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+      const found = state.coupons.find(c => c.code === code);
+      if (!found) { alert('Cupón no válido'); activeCoupon = null; } else { activeCoupon = found; alert(`Cupón ${code} aplicado (${found.pct}%)`); }
+      renderCart();
+      updateShippingBar();
+    }
+
+    function toggleYape() {
+      document.getElementById('yape-box').style.display = document.getElementById('chk-pay').value === 'Yape' ? 'block' : 'none';
+    }
+    function copyYape() {
+      navigator.clipboard?.writeText(state.config.yape);
+      showToast('Número Yape copiado: ' + state.config.yape);
+    }
+
+    function submitOrder() {
+      if (!cart.length) { alert('Agrega al menos un producto.'); return; }
+      const isMay = currentUser && currentUser.type === 'mayorista';
+      if (isMay && cart.some(c => c.qty < 3)) {
+        alert('Cliente Mayorista: cada código/producto debe tener mínimo 3 unidades.');
+        return;
+      }
+      const name = document.getElementById('chk-name').value.trim();
+      const phone = document.getElementById('chk-phone').value.trim();
+      const zone = document.getElementById('chk-zone').value;
+      if (!name || !phone || !zone) { alert('Completa nombre, WhatsApp y zona de entrega.'); return; }
+
+      const t = calcTotals();
+      const order = {
+        id: Date.now(), date: new Date().toLocaleString(),
+        name, phone, zone, address: document.getElementById('chk-address').value.trim(),
+        type: isMay ? 'mayorista' : 'final',
+        pay: document.getElementById('chk-pay').value,
+        yapeSender: document.getElementById('yape-sender').value.trim(),
+        yapeOp: document.getElementById('yape-op').value.trim(),
+        status: 'Pendiente',
+        items: cart.map(c => {
+          const p = state.products.find(x => x.id === c.id);
+          return { id: p.id, code: p.code, name: p.name, qty: c.qty, unit: (isMay || c.qty >= 6) ? p.wprice : p.price };
+        }),
+        subtotal: t.subtotal, disc: t.disc, ship: t.ship, total: t.total
+      };
+      state.orders.unshift(order);
+      if (!state.clients.find(cl => cl.phone === phone)) {
+        state.clients.push({ name, phone, type: order.type, code: '' });
+      }
+      save();
+      cart = []; activeCoupon = null; updateCounts(); updateShippingBar(); closeModal('cart-modal');
+
+      const lines = order.items.map(i => `• ${i.qty}x ${i.name} (S/ ${(i.qty*i.unit).toFixed(2)})`).join('%0A');
+      const msg = `Hola CompraFácil Norte! Confirmo mi pedido:%0ACliente: ${encodeURIComponent(name)}%0AZona: ${encodeURIComponent(zone)}%0APago: ${order.pay} ${order.yapeOp ? '(Op: '+order.yapeOp+')' : ''}%0A${lines}%0ATotal: S/ ${order.total.toFixed(2)}`;
+      window.open(`https://wa.me/${state.config.wa}?text=${msg}`, '_blank');
+    }
+
+    function switchAuthTab(tab, btn) {
+      document.querySelectorAll('#auth-modal .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('auth-login').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('auth-register').style.display = tab === 'register' ? 'block' : 'none';
+    }
+    function loginUser() {
+      const key = document.getElementById('login-key').value.trim();
+      const found = state.clients.find(c => c.phone === key || (c.code && c.code.toUpperCase() === key.toUpperCase()));
+      if (!found) { alert('No encontrado. Puedes registrarte o probar MAYOR2026.'); return; }
+      currentUser = found;
+      document.getElementById('auth-btn').textContent = (found.type === 'mayorista' ? '⭐ Mayorista' : '👤 ' + found.name.split(' ')[0]);
+      document.getElementById('chk-name').value = found.name;
+      document.getElementById('chk-phone').value = found.phone;
+      closeModal('auth-modal');
+      renderCatalog();
+    }
+    function registerUser() {
+      const name = document.getElementById('reg-name').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const type = document.getElementById('reg-type').value;
+      if (!name || !phone) { alert('Ingresa nombre y WhatsApp.'); return; }
+      const user = { name, phone, type, code: '' };
+      state.clients.push(user); save(); currentUser = user;
+      document.getElementById('auth-btn').textContent = (type === 'mayorista' ? '⭐ Mayorista' : '👤 ' + name.split(' ')[0]);
+      closeModal('auth-modal'); renderCatalog();
+    }
+
+    function renderGroups() {
+      document.getElementById('groups-list').innerHTML = state.groups.map(g => `
+        <div style="padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;">
+          <strong>${escapeHtml(g.name)}</strong><br><small>${escapeHtml(g.desc)}</small><br>
+          <a class="btn btn-green btn-sm" style="margin-top:6px;text-decoration:none;" href="${escapeHtml(g.link)}" target="_blank">Unirme al grupo</a>
+        </div>`).join('');
+    }
+
+    function openAdmin() {
+      openModal('admin-modal');
+      renderAdmin();
+      document.getElementById('cfg-open').value = state.config.openTime;
+      document.getElementById('cfg-close').value = state.config.closeTime;
+      document.getElementById('cfg-wa').value = state.config.wa;
+      document.getElementById('cfg-yape').value = state.config.yape;
+      document.getElementById('cfg-free-final').value = state.config.freeFinal;
+      document.getElementById('cfg-free-may').value = state.config.freeMay;
+      document.getElementById('cfg-logo').value = state.config.logo;
+    }
+    function showAdminTab(t, btn) {
+      document.querySelectorAll('#admin-modal .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['prod','orders','clients','cfg'].forEach(k => document.getElementById('admin-'+k).style.display = k === t ? 'block' : 'none');
+      renderAdmin();
+    }
+    function addProduct() {
+      const code = document.getElementById('p-code').value.trim();
+      const name = document.getElementById('p-name').value.trim();
+      const price = Number(document.getElementById('p-price').value);
+      const wprice = Number(document.getElementById('p-wprice').value) || price;
+      const stock = Number(document.getElementById('p-stock').value) || 0;
+      const img = document.getElementById('p-img').value.trim();
+      if (!code || !name || !price) { alert('Completa código, nombre y precio.'); return; }
+      state.products.unshift({ id: Date.now(), code, name, price, wprice, stock, img });
+      save(); renderCatalog(); renderAdmin();
+      showToast('✅ Producto agregado. Enlace de ofertas actualizado');
+    }
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      save(); renderCatalog(); renderAdmin();
+      showToast('Producto eliminado. Enlace de ofertas actualizado');
+    }
+    function approveOrder(id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o || o.status === 'Aprobado') return;
+      o.items.forEach(it => {
+        const p = state.products.find(x => x.id === it.id);
+        if (p) p.stock = Math.max(0, p.stock - it.qty);
+      });
+      o.status = 'Aprobado';
+      save(); renderCatalog(); renderAdmin();
+    }
+    function viewA5(id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      document.getElementById('a5-content').innerHTML = `
+        <div style="border:1px solid #cbd5e1;padding:14px;border-radius:10px;">
+          <h3>CompraFácil Norte</h3>
+          <small>${o.date} · Zona: ${escapeHtml(o.zone)}</small><hr style="margin:8px 0;">
+          <p><strong>Cliente:</strong> ${escapeHtml(o.name)} (${o.type})<br><strong>Pago:</strong> ${o.pay} ${o.yapeOp ? 'Op: '+escapeHtml(o.yapeOp) : ''}</p>
+          <ul style="margin:8px 0 8px 18px;">${o.items.map(i => `<li>${i.qty}x ${escapeHtml(i.name)} — S/ ${(i.qty*i.unit).toFixed(2)}</li>`).join('')}</ul>
+          <strong>Total (sin IGV): S/ ${o.total.toFixed(2)}</strong>
+        </div>`;
+      openModal('a5-modal');
+    }
+    function adminAddClient() {
+      const name = document.getElementById('cl-name').value.trim();
+      const phone = document.getElementById('cl-phone').value.trim();
+      const type = document.getElementById('cl-type').value;
+      const code = document.getElementById('cl-code').value.trim();
+      if (!name || !phone) return;
+      state.clients.push({ name, phone, type, code }); save(); renderAdmin();
+    }
+    function renderAdmin() {
+      document.getElementById('admin-prod-list').innerHTML = `<table><tr><th>Código</th><th>Producto</th><th>Final</th><th>May.</th><th>Stock</th><th>Acción</th></tr>` +
+        state.products.map(p => `<tr><td>${escapeHtml(p.code)}</td><td>${escapeHtml(p.name)}</td><td>S/ ${p.price}</td><td>S/ ${p.wprice}</td><td>${p.stock}</td><td><button class="btn btn-sm btn-red" onclick="deleteProduct(${p.id})">Eliminar</button></td></tr>`).join('') + `</table>`;
+      document.getElementById('admin-orders-list').innerHTML = `<table><tr><th>Cliente</th><th>Zona</th><th>Total</th><th>Estado</th><th>Acción</th></tr>` +
+        state.orders.map(o => `<tr><td>${escapeHtml(o.name)}</td><td>${escapeHtml(o.zone)}</td><td>S/ ${o.total.toFixed(2)}</td><td>${o.status}</td><td><button class="btn btn-sm btn-green" onclick="approveOrder(${o.id})">Aprobar</button> <button class="btn btn-sm btn-navy" onclick="viewA5(${o.id})">A5</button></td></tr>`).join('') + `</table>`;
+      document.getElementById('admin-clients-list').innerHTML = `<table><tr><th>Nombre</th><th>WhatsApp</th><th>Tipo</th><th>Código</th></tr>` +
+        state.clients.map(c => `<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.phone)}</td><td>${c.type}</td><td>${escapeHtml(c.code)}</td></tr>`).join('') + `</table>`;
+    }
+    function extendClose(mins) {
+      const [h, m] = state.config.closeTime.split(':').map(Number);
+      const t = h * 60 + m + mins;
+      state.config.closeTime = `${String(Math.floor(t/60)%24).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
+      document.getElementById('cfg-close').value = state.config.closeTime;
+      save(); updateTimer();
+      showToast('Horario extendido. Enlace actualizado');
+    }
+    function setMode(m) { state.config.mode = m; save(); updateTimer(); showToast('Estado actualizado'); }
+    function saveConfig() {
+      state.config.openTime = document.getElementById('cfg-open').value;
+      state.config.closeTime = document.getElementById('cfg-close').value;
+      state.config.wa = document.getElementById('cfg-wa').value.trim();
+      state.config.yape = document.getElementById('cfg-yape').value.trim();
+      state.config.freeFinal = Number(document.getElementById('cfg-free-final').value) || 30;
+      state.config.freeMay = Number(document.getElementById('cfg-free-may').value) || 150;
+      state.config.logo = document.getElementById('cfg-logo').value.trim() || './logo.png';
+      save(); updateTimer(); renderCatalog(); showToast('✅ Configuración guardada. Enlace actualizado');
+    }
+
+    applyClientOnlyMode();
+    loadOffersFromUrl();
+    renderCatalog(); updateTimer(); setInterval(updateTimer, 30000);
+  </script>
+</body>
+</html>
